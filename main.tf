@@ -189,3 +189,11 @@ resource "azurerm_key_vault_secret" "appinssecret" {
 
   depends_on = [azurerm_key_vault_access_policy.policy-sp-terraform]
 }
+
+resource "azurerm_key_vault_secret" "appincs" {
+  name         = "ApplicationInsights--ConnectionString"
+  key_vault_id = azurerm_key_vault.kv.id
+  value        = azurerm_application_insights.appinsights.connection_string
+
+  depends_on = [azurerm_key_vault_access_policy.policy-sp-terraform]
+}
