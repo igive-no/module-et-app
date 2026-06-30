@@ -174,6 +174,7 @@ data "azurerm_log_analytics_workspace" "analytics" {
 
 # Application Insights
 resource "azurerm_application_insights" "appinsights" {
+  count               = var.create_app_insights ? 1 : 0
   name                = "et-${var.service_name}-${lower(var.environment)}-ai"
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
@@ -183,17 +184,19 @@ resource "azurerm_application_insights" "appinsights" {
 
 # Key Vault Secret (Application insights Instrumentation Key)
 resource "azurerm_key_vault_secret" "appinssecret" {
+  count        = var.create_app_insights ? 1 : 0
   name         = "ApplicationInsights--InstrumentationKey"
   key_vault_id = azurerm_key_vault.kv.id
-  value        = azurerm_application_insights.appinsights.instrumentation_key
+  value        = azurerm_application_insights.appinsights[0].instrumentation_key
 
   depends_on = [azurerm_key_vault_access_policy.policy-sp-terraform]
 }
 
 resource "azurerm_key_vault_secret" "appincs" {
+  count        = var.create_app_insights ? 1 : 0
   name         = "ApplicationInsights--ConnectionString"
   key_vault_id = azurerm_key_vault.kv.id
-  value        = azurerm_application_insights.appinsights.connection_string
+  value        = azurerm_application_insights.appinsights[0].connection_string
 
   depends_on = [azurerm_key_vault_access_policy.policy-sp-terraform]
 }
