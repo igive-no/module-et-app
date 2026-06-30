@@ -30,7 +30,6 @@ resource "azurerm_user_assigned_identity" "identity" {
 
 resource "azurerm_federated_identity_credential" "federated-identity" {
   name                = "fi-${lower(var.environment)}-${var.service_name}"
-  resource_group_name = data.azurerm_resources.aks.resources[0].tags["node-resource-group"]
   audience            = ["api://AzureADTokenExchange"]
   issuer              = data.azurerm_kubernetes_cluster.aks-cluster.oidc_issuer_url
   subject             = "system:serviceaccount:${var.environment == "test" ? "et-test" : "et-prod"}:sa-${var.service_name}"
@@ -40,7 +39,6 @@ resource "azurerm_federated_identity_credential" "federated-identity" {
 resource "azurerm_federated_identity_credential" "additional-identities" {
   for_each            = toset(var.federated_identities)
   name                = "fi-${lower(var.environment)}-${var.service_name}-${each.value}"
-  resource_group_name = data.azurerm_resources.aks.resources[0].tags["node-resource-group"]
   audience            = ["api://AzureADTokenExchange"]
   issuer              = data.azurerm_kubernetes_cluster.aks-cluster.oidc_issuer_url
   subject             = "system:serviceaccount:${var.environment == "test" ? "et-test" : "et-prod"}:sa-${each.value}"

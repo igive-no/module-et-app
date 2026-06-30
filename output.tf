@@ -1,5 +1,8 @@
 output "azurerm_key_vault" {
-  value = azurerm_key_vault.kv
+  value = {
+    id   = azurerm_key_vault.kv.id
+    name = azurerm_key_vault.kv.name
+  }
 }
 
 output "azurerm_resource_group" {
