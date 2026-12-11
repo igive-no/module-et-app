@@ -41,3 +41,10 @@ variable "create_app_insights" {
 variable "devops_oid" {
   default = "e1e487e0-96a7-4028-8ce2-3ece5427acdd"
 }
+
+# The principal that applies this module and writes the Key Vault secrets.
+# Set it when plans are made by another principal than the one that applies,
+# so the policy does not follow whoever happens to run the plan.
+variable "terraform_object_id" {
+  default = null
+}
